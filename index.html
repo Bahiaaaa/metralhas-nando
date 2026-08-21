@@ -1,803 +1,819 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Nando Metralha</title>
-
-<style>
-
-@font-face {
-    font-family: "Another Danger";
-    src: url("./fonts/AnotherDanger.otf") format("opentype");
-    font-weight: normal;
-    font-style: normal;
-    font-display: swap;
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    background: #050505;
-    color: #fff;
-    font-family: Arial, Helvetica, sans-serif;
-    overflow-x: hidden;
-}
-
-/* =========================
-   VÍDEO DE FUNDO
-========================= */
-
-.background-video {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: -3;
-    overflow: hidden;
-    background: #000;
-}
-
-.background-video video {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-/* ESCURECE O VÍDEO */
-.video-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: -2;
-
-    background:
-        linear-gradient(
-            to bottom,
-            rgba(0,0,0,0.35),
-            rgba(0,0,0,0.84)
-        );
-}
-
-/* =========================
-   PERFIL
-========================= */
-
-.hero {
-    width: 100%;
-    padding: 65px 16px 0;
-    text-align: center;
-}
-
-.hero-content {
-    width: 100%;
-    max-width: 1200px;
-    margin: 0 auto;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-/* =========================
-   NOME
-========================= */
-
-.name-box {
-    width: 100%;
-    max-width: 1050px;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-
-    overflow: visible;
-}
-
-.name-line {
-    display: block;
-    width: 100%;
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Nando Metralha</title>
+
+    <!-- LOGO DA ABA -->
+    <link rel="icon" type="image/png" href="./img/logo.png">
+
+    <style>
+
+        @font-face {
+            font-family: "Another Danger";
+            src: url("./fonts/AnotherDanger.otf") format("opentype");
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #050505;
+            color: #fff;
+            font-family: Arial, Helvetica, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* =========================
+           VÍDEO DE FUNDO
+        ========================== */
+
+        .background-video {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -3;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .background-video video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .video-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+
+            background:
+                linear-gradient(
+                    to bottom,
+                    rgba(0,0,0,0.35),
+                    rgba(0,0,0,0.82)
+                );
+        }
+
+        .ambient {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+
+            background:
+                radial-gradient(
+                    circle at 50% 25%,
+                    rgba(255,255,255,0.04),
+                    transparent 38%
+                );
+        }
+
+        /* =========================
+           HERO
+        ========================== */
+
+        .hero {
+            width: 100%;
+            padding: 65px 16px 0;
+            text-align: center;
+        }
+
+        .hero-content {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
 
-    text-align: center;
+        /* =========================
+           NOME
+        ========================== */
 
-    font-family: "Another Danger", sans-serif;
-    font-weight: normal;
-    font-style: normal;
+        .name-box {
+            width: 100%;
+            max-width: 1050px;
 
-    font-size: clamp(4.2rem, 9vw, 8.6rem);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
 
-    line-height: 1.05;
-    letter-spacing: 0;
+            overflow: visible;
+        }
 
-    white-space: nowrap;
-    overflow: visible;
+        .name-line {
+            display: block;
+            width: 100%;
 
-    padding: 0.08em 0 0.12em;
+            text-align: center;
 
-    /* BANDEIRA DE GALES */
-    background-image: url("./img/gales.png");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
+            font-family: "Another Danger", sans-serif;
+            font-weight: normal;
+            font-style: normal;
 
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+            font-size: clamp(4.2rem, 9vw, 8.6rem);
 
-    filter:
-        drop-shadow(
-            0 7px 18px rgba(0,0,0,0.65)
-        );
-}
+            line-height: 1.05;
+            letter-spacing: 0;
 
-/* =========================
-   METRALHAS
-========================= */
+            white-space: nowrap;
+            overflow: visible;
 
-.subtitle {
-    margin-top: 2px;
+            padding: 0.08em 0 0.12em;
 
-    font-size: 0.76rem;
-    font-weight: 700;
+            background-image: url("./img/gales.png");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
 
-    letter-spacing: 0.42em;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
 
-    text-transform: uppercase;
+            filter:
+                drop-shadow(
+                    0 7px 18px rgba(0,0,0,0.65)
+                );
+        }
 
-    color: rgba(255,255,255,0.86);
-}
+        /* =========================
+           METRALHAS
+        ========================== */
 
-/* =========================
-   DETALHES GALES
-========================= */
+        .subtitle {
+            margin-top: 2px;
 
-.welsh-lines {
-    width: 135px;
-    margin-top: 9px;
+            font-size: 0.76rem;
+            font-weight: 700;
 
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-}
+            letter-spacing: 0.42em;
 
-.line-red {
-    width: 100%;
-    height: 2px;
-    background: #d71920;
-}
+            text-transform: uppercase;
 
-.line-green {
-    width: 100%;
-    height: 2px;
-    background: #169b62;
-}
+            color: rgba(255,255,255,0.86);
+        }
 
-/* =========================
-   BOTÕES
-========================= */
+        /* =========================
+           DETALHES GALES
+        ========================== */
 
-.socials {
-    width: 100%;
-    margin-top: 15px;
+        .welsh-lines {
+            width: 135px;
+            margin-top: 9px;
 
-    display: flex;
-    justify-content: center;
-    align-items: center;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
 
-    gap: 10px;
-    flex-wrap: wrap;
-}
+        .line-red {
+            width: 100%;
+            height: 2px;
+            background: #d71920;
+        }
 
-.social-button {
-    min-width: 145px;
+        .line-green {
+            width: 100%;
+            height: 2px;
+            background: #169b62;
+        }
 
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+        /* =========================
+           BOTÕES
+        ========================== */
 
-    padding: 11px 20px;
+        .socials {
+            width: 100%;
+            margin-top: 15px;
 
-    color: #fff;
-    text-decoration: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
 
-    background: rgba(255,255,255,0.055);
+            gap: 10px;
+            flex-wrap: wrap;
+        }
 
-    border: 1px solid rgba(255,255,255,0.13);
+        .social-button {
+            min-width: 145px;
 
-    border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
 
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+            padding: 11px 20px;
 
-    font-size: 0.74rem;
-    font-weight: 700;
+            color: #fff;
+            text-decoration: none;
 
-    letter-spacing: 0.07em;
+            background: rgba(255,255,255,0.055);
 
-    text-transform: uppercase;
+            border: 1px solid rgba(255,255,255,0.13);
 
-    transition: 0.25s ease;
-}
+            border-radius: 12px;
 
-.social-button:hover {
-    transform: translateY(-3px);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
 
-    background: rgba(255,255,255,0.10);
+            font-size: 0.74rem;
+            font-weight: 700;
 
-    border-color: rgba(255,255,255,0.28);
+            letter-spacing: 0.07em;
 
-    box-shadow:
-        0 8px 22px rgba(0,0,0,0.22);
-}
+            text-transform: uppercase;
 
-/* =========================
-   SETUP
-========================= */
+            transition: 0.25s ease;
+        }
 
-.setup-section {
-    width: 100%;
-    max-width: 1250px;
+        .social-button:hover {
+            transform: translateY(-3px);
 
-    margin: 0 auto;
+            background: rgba(255,255,255,0.10);
 
-    padding: 18px 22px 75px;
-}
+            border-color: rgba(255,255,255,0.28);
 
-.section-title {
-    text-align: center;
-    margin: 0 0 20px;
-}
+            box-shadow:
+                0 8px 22px rgba(0,0,0,0.22);
+        }
 
-.section-title span {
-    display: block;
+        /* =========================
+           SETUP
+        ========================== */
 
-    margin-bottom: 5px;
+        .setup-section {
+            width: 100%;
+            max-width: 1250px;
 
-    color: rgba(255,255,255,0.38);
+            margin: 0 auto;
 
-    font-size: 0.63rem;
+            padding: 18px 22px 75px;
+        }
 
-    letter-spacing: 0.30em;
+        .section-title {
+            text-align: center;
+            margin: 0 0 20px;
+        }
 
-    text-transform: uppercase;
-}
+        .section-title span {
+            display: block;
 
-.section-title h2 {
-    font-size: clamp(1.8rem, 3.8vw, 2.5rem);
+            margin-bottom: 5px;
 
-    font-weight: 700;
+            color: rgba(255,255,255,0.38);
 
-    letter-spacing: -0.04em;
-}
+            font-size: 0.63rem;
 
-.setup-grid {
-    display: grid;
+            letter-spacing: 0.30em;
 
-    grid-template-columns:
-        repeat(5, minmax(0,1fr));
+            text-transform: uppercase;
+        }
 
-    gap: 12px;
-}
+        .section-title h2 {
+            font-size: clamp(1.8rem, 3.8vw, 2.5rem);
 
-.setup-card {
-    min-height: 315px;
+            font-weight: 700;
 
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+            letter-spacing: -0.04em;
+        }
 
-    padding: 18px;
+        .setup-grid {
+            display: grid;
 
-    background: rgba(7,7,7,0.65);
+            grid-template-columns:
+                repeat(5, minmax(0,1fr));
 
-    border: 1px solid rgba(255,255,255,0.08);
+            gap: 12px;
+        }
 
-    border-radius: 17px;
+        .setup-card {
+            min-height: 315px;
 
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
 
-    overflow: hidden;
+            padding: 18px;
 
-    transition: 0.25s ease;
-}
+            background: rgba(7,7,7,0.65);
 
-.setup-card:hover {
-    transform: translateY(-4px);
+            border: 1px solid rgba(255,255,255,0.08);
 
-    background: rgba(13,13,13,0.78);
+            border-radius: 17px;
 
-    border-color:
-        rgba(255,255,255,0.18);
-}
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
 
-.setup-type {
-    font-size: 0.64rem;
+            overflow: hidden;
 
-    letter-spacing: 0.18em;
+            transition: 0.25s ease;
+        }
 
-    text-transform: uppercase;
+        .setup-card:hover {
+            transform: translateY(-4px);
 
-    color: rgba(255,255,255,0.40);
-}
+            background: rgba(13,13,13,0.78);
 
-.product-image {
-    width: 100%;
-    height: 165px;
+            border-color:
+                rgba(255,255,255,0.18);
+        }
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
+        .setup-type {
+            font-size: 0.64rem;
 
-    margin: 8px 0;
-}
+            letter-spacing: 0.18em;
 
-.product-image img {
-    width: 100%;
-    height: 100%;
+            text-transform: uppercase;
 
-    object-fit: contain;
+            color: rgba(255,255,255,0.40);
+        }
 
-    filter:
-        drop-shadow(
-            0 10px 18px rgba(0,0,0,0.38)
-        );
+        .product-image {
+            width: 100%;
+            height: 165px;
 
-    transition: 0.25s ease;
-}
+            display: flex;
+            align-items: center;
+            justify-content: center;
 
-.setup-card:hover .product-image img {
-    transform: scale(1.03);
-}
+            margin: 8px 0;
+        }
 
-.product-info {
-    padding-top: 10px;
+        .product-image img {
+            width: 100%;
+            height: 100%;
 
-    border-top:
-        1px solid rgba(255,255,255,0.06);
-}
+            object-fit: contain;
 
-.product-name {
-    font-size: 0.88rem;
+            filter:
+                drop-shadow(
+                    0 10px 18px rgba(0,0,0,0.38)
+                );
 
-    line-height: 1.3;
+            transition: 0.25s ease;
+        }
 
-    font-weight: 700;
-}
+        .setup-card:hover .product-image img {
+            transform: scale(1.03);
+        }
 
-.product-detail {
-    margin-top: 5px;
+        .product-info {
+            padding-top: 10px;
 
-    color:
-        rgba(255,255,255,0.38);
+            border-top:
+                1px solid rgba(255,255,255,0.06);
+        }
 
-    font-size: 0.68rem;
-}
+        .product-name {
+            font-size: 0.88rem;
 
-/* =========================
-   FOOTER
-========================= */
+            line-height: 1.3;
 
-footer {
-    padding: 30px 20px 38px;
+            font-weight: 700;
+        }
 
-    text-align: center;
+        .product-detail {
+            margin-top: 5px;
 
-    border-top:
-        1px solid rgba(255,255,255,0.06);
-}
+            color:
+                rgba(255,255,255,0.38);
 
-footer p {
-    color:
-        rgba(255,255,255,0.28);
+            font-size: 0.68rem;
+        }
 
-    font-size: 0.64rem;
+        /* =========================
+           RODAPÉ
+        ========================== */
 
-    letter-spacing: 0.15em;
+        footer {
+            padding: 30px 20px 38px;
 
-    text-transform: uppercase;
-}
+            text-align: center;
 
-/* =========================
-   RESPONSIVO
-========================= */
+            border-top:
+                1px solid rgba(255,255,255,0.06);
+        }
 
-@media (max-width: 1100px) {
+        footer p {
+            color:
+                rgba(255,255,255,0.28);
 
-    .name-line {
-        font-size: clamp(3.8rem, 9.5vw, 7.5rem);
-    }
+            font-size: 0.64rem;
 
-    .setup-grid {
-        grid-template-columns:
-            repeat(3, minmax(0,1fr));
-    }
-}
+            letter-spacing: 0.15em;
 
-@media (max-width: 700px) {
+            text-transform: uppercase;
+        }
 
-    .hero {
-        padding-top: 55px;
-    }
+        /* =========================
+           RESPONSIVO
+        ========================== */
 
-    .name-line {
-        font-size: clamp(3.2rem, 12vw, 6rem);
-        padding-top: 0.09em;
-        padding-bottom: 0.13em;
-    }
+        @media (max-width: 1100px) {
 
-    .subtitle {
-        font-size: 0.66rem;
-        letter-spacing: 0.25em;
-    }
+            .name-line {
+                font-size: clamp(3.8rem, 9.5vw, 7.5rem);
+            }
 
-    .socials {
-        margin-top: 13px;
-    }
+            .setup-grid {
+                grid-template-columns:
+                    repeat(3, minmax(0,1fr));
+            }
+        }
 
-    .setup-section {
-        padding-top: 14px;
-    }
+        @media (max-width: 700px) {
 
-    .setup-grid {
-        grid-template-columns:
-            repeat(2, minmax(0,1fr));
-    }
+            .hero {
+                padding-top: 55px;
+            }
 
-    .setup-card {
-        min-height: 300px;
-    }
+            .name-line {
+                font-size: clamp(3.2rem, 12vw, 6rem);
 
-    .product-image {
-        height: 145px;
-    }
-}
+                padding-top: 0.09em;
+                padding-bottom: 0.13em;
+            }
 
-@media (max-width: 480px) {
+            .subtitle {
+                font-size: 0.66rem;
+                letter-spacing: 0.25em;
+            }
 
-    .hero {
-        padding-top: 45px;
-    }
+            .socials {
+                margin-top: 13px;
+            }
 
-    .name-line {
-        font-size: 17vw;
-        line-height: 1.04;
-    }
+            .setup-section {
+                padding-top: 14px;
+            }
 
-    .subtitle {
-        font-size: 0.58rem;
-        letter-spacing: 0.16em;
-    }
+            .setup-grid {
+                grid-template-columns:
+                    repeat(2, minmax(0,1fr));
+            }
 
-    .welsh-lines {
-        width: 120px;
-        margin-top: 7px;
-    }
+            .setup-card {
+                min-height: 300px;
+            }
 
-    .socials {
-        flex-direction: column;
-        gap: 8px;
-        margin-top: 11px;
-    }
+            .product-image {
+                height: 145px;
+            }
+        }
 
-    .social-button {
-        width: 100%;
-        max-width: 270px;
-        padding: 11px 18px;
-    }
+        @media (max-width: 480px) {
 
-    .setup-section {
-        padding-top: 14px;
-    }
+            .hero {
+                padding-top: 45px;
+            }
 
-    .setup-grid {
-        grid-template-columns: 1fr;
-    }
+            .name-line {
+                font-size: 17vw;
+                line-height: 1.04;
+            }
 
-    .setup-card {
-        min-height: 330px;
-    }
-}
+            .subtitle {
+                font-size: 0.58rem;
+                letter-spacing: 0.16em;
+            }
 
-</style>
+            .welsh-lines {
+                width: 120px;
+                margin-top: 7px;
+            }
+
+            .socials {
+                flex-direction: column;
+                gap: 8px;
+                margin-top: 11px;
+            }
+
+            .social-button {
+                width: 100%;
+                max-width: 270px;
+                padding: 11px 18px;
+            }
+
+            .setup-section {
+                padding-top: 14px;
+            }
+
+            .setup-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .setup-card {
+                min-height: 330px;
+            }
+        }
+
+    </style>
 </head>
 
 <body>
 
-<!-- =========================
-     VÍDEO CLOUDINARY
-========================= -->
+    <!-- VÍDEO DE FUNDO -->
+    <div class="background-video">
 
-<div class="background-video">
-
-    <video
-        autoplay
-        muted
-        loop
-        playsinline
-        preload="auto"
-    >
-
-        <source
-            src="https://res.cloudinary.com/memxm5e8/video/upload/highlight.mp4"
-            type="video/mp4"
+        <video
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="auto"
         >
 
-        Seu navegador não suporta vídeo HTML5.
+            <source
+                src="https://res.cloudinary.com/memxm5e8/video/upload/highlight.mp4"
+                type="video/mp4"
+            >
 
-    </video>
+            Seu navegador não suporta vídeo HTML5.
 
-</div>
+        </video>
 
-<div class="video-overlay"></div>
-<div class="ambient"></div>
+    </div>
 
-
-<main>
-
-    <!-- PERFIL -->
-
-    <section class="hero">
-
-        <div class="hero-content">
-
-            <div class="name-box">
-
-                <span class="name-line">
-                    NANDO
-                </span>
-
-                <span class="name-line">
-                    METRALHA
-                </span>
-
-            </div>
-
-            <p class="subtitle">
-                METRALHAS
-            </p>
-
-            <div class="welsh-lines">
-                <div class="line-red"></div>
-                <div class="line-green"></div>
-            </div>
-
-            <div class="socials">
-
-                <a
-                    class="social-button"
-                    href="https://www.youtube.com/@metralhanando"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    YouTube
-                </a>
-
-                <a
-                    class="social-button"
-                    href="https://discord.gg/Dawc5KKfM"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    Discord
-                </a>
-
-                <a
-                    class="social-button"
-                    href="http://discordapp.com/users/1077028351094562816"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    Contato / Edição
-                </a>
-
-            </div>
-
-        </div>
-
-    </section>
+    <div class="video-overlay"></div>
+    <div class="ambient"></div>
 
 
-    <!-- SETUP -->
+    <main>
 
-    <section class="setup-section">
+        <!-- PERFIL -->
 
-        <div class="section-title">
+        <section class="hero">
 
-            <span>
-                Equipamentos que eu uso
-            </span>
+            <div class="hero-content">
 
-            <h2>
-                Meu Setup
-            </h2>
+                <div class="name-box">
 
-        </div>
+                    <span class="name-line">
+                        NANDO
+                    </span>
 
-
-        <div class="setup-grid">
-
-            <!-- MOUSE -->
-
-            <article class="setup-card">
-
-                <span class="setup-type">
-                    Mouse
-                </span>
-
-                <div class="product-image">
-
-                    <img
-                        src="./img/mouse.png"
-                        alt="Redragon Cobra Pro"
-                    >
+                    <span class="name-line">
+                        METRALHA
+                    </span>
 
                 </div>
 
-                <div class="product-info">
+                <p class="subtitle">
+                    METRALHAS
+                </p>
 
-                    <h3 class="product-name">
-                        Redragon Cobra Pro
-                    </h3>
+                <div class="welsh-lines">
 
-                    <p class="product-detail">
+                    <div class="line-red"></div>
+
+                    <div class="line-green"></div>
+
+                </div>
+
+                <div class="socials">
+
+                    <a
+                        class="social-button"
+                        href="https://www.youtube.com/@metralhanando"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        YouTube
+                    </a>
+
+                    <a
+                        class="social-button"
+                        href="https://discord.gg/Dawc5KKfM"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Discord
+                    </a>
+
+                    <a
+                        class="social-button"
+                        href="http://discordapp.com/users/1077028351094562816"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Contato / Edição
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SETUP -->
+
+        <section class="setup-section">
+
+            <div class="section-title">
+
+                <span>
+                    Equipamentos que eu uso
+                </span>
+
+                <h2>
+                    Meu Setup
+                </h2>
+
+            </div>
+
+
+            <div class="setup-grid">
+
+                <!-- MOUSE -->
+
+                <article class="setup-card">
+
+                    <span class="setup-type">
                         Mouse
-                    </p>
+                    </span>
 
-                </div>
+                    <div class="product-image">
 
-            </article>
+                        <img
+                            src="./img/mouse.png"
+                            alt="Redragon Cobra Pro"
+                        >
+
+                    </div>
+
+                    <div class="product-info">
+
+                        <h3 class="product-name">
+                            Redragon Cobra Pro
+                        </h3>
+
+                        <p class="product-detail">
+                            Mouse
+                        </p>
+
+                    </div>
+
+                </article>
 
 
-            <!-- TECLADO -->
+                <!-- TECLADO -->
 
-            <article class="setup-card">
+                <article class="setup-card">
 
-                <span class="setup-type">
-                    Teclado
-                </span>
-
-                <div class="product-image">
-
-                    <img
-                        src="./img/teclado.png"
-                        alt="TGT Sherman Mini Compacto"
-                    >
-
-                </div>
-
-                <div class="product-info">
-
-                    <h3 class="product-name">
-                        TGT Sherman Mini Compacto
-                    </h3>
-
-                    <p class="product-detail">
+                    <span class="setup-type">
                         Teclado
-                    </p>
+                    </span>
 
-                </div>
+                    <div class="product-image">
 
-            </article>
+                        <img
+                            src="./img/teclado.png"
+                            alt="TGT Sherman Mini Compacto"
+                        >
 
+                    </div>
 
-            <!-- PROCESSADOR -->
+                    <div class="product-info">
 
-            <article class="setup-card">
+                        <h3 class="product-name">
+                            TGT Sherman Mini Compacto
+                        </h3>
 
-                <span class="setup-type">
-                    Processador
-                </span>
+                        <p class="product-detail">
+                            Teclado
+                        </p>
 
-                <div class="product-image">
+                    </div>
 
-                    <img
-                        src="./img/processador.png"
-                        alt="Ryzen 5 4600G"
-                    >
-
-                </div>
-
-                <div class="product-info">
-
-                    <h3 class="product-name">
-                        Ryzen 5 4600G
-                    </h3>
-
-                    <p class="product-detail">
-                        AMD Ryzen
-                    </p>
-
-                </div>
-
-            </article>
+                </article>
 
 
-            <!-- RAM -->
+                <!-- PROCESSADOR -->
 
-            <article class="setup-card">
+                <article class="setup-card">
 
-                <span class="setup-type">
-                    Memória RAM
-                </span>
+                    <span class="setup-type">
+                        Processador
+                    </span>
 
-                <div class="product-image">
+                    <div class="product-image">
 
-                    <img
-                        src="./img/memoria ram.png"
-                        alt="16GB de RAM"
-                    >
+                        <img
+                            src="./img/processador.png"
+                            alt="Ryzen 5 4600G"
+                        >
 
-                </div>
+                    </div>
 
-                <div class="product-info">
+                    <div class="product-info">
 
-                    <h3 class="product-name">
-                        16GB (2x8GB)
-                    </h3>
+                        <h3 class="product-name">
+                            Ryzen 5 4600G
+                        </h3>
 
-                    <p class="product-detail">
+                        <p class="product-detail">
+                            AMD Ryzen
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <!-- RAM -->
+
+                <article class="setup-card">
+
+                    <span class="setup-type">
                         Memória RAM
-                    </p>
+                    </span>
 
-                </div>
+                    <div class="product-image">
 
-            </article>
+                        <img
+                            src="./img/memoria ram.png"
+                            alt="16GB de RAM"
+                        >
 
+                    </div>
 
-            <!-- GPU -->
+                    <div class="product-info">
 
-            <article class="setup-card">
+                        <h3 class="product-name">
+                            16GB (2x8GB)
+                        </h3>
 
-                <span class="setup-type">
-                    Placa de vídeo
-                </span>
+                        <p class="product-detail">
+                            Memória RAM
+                        </p>
 
-                <div class="product-image">
+                    </div>
 
-                    <img
-                        src="./img/gpu.png"
-                        alt="RX 580 8GB"
-                    >
-
-                </div>
-
-                <div class="product-info">
-
-                    <h3 class="product-name">
-                        RX 580 8GB
-                    </h3>
-
-                    <p class="product-detail">
-                        GPU
-                    </p>
-
-                </div>
-
-            </article>
-
-        </div>
-
-    </section>
-
-</main>
+                </article>
 
 
-<footer>
+                <!-- GPU -->
 
-    <p>
-        © 2026 • NANDO METRALHA
-    </p>
+                <article class="setup-card">
 
-</footer>
+                    <span class="setup-type">
+                        Placa de vídeo
+                    </span>
+
+                    <div class="product-image">
+
+                        <img
+                            src="./img/gpu.png"
+                            alt="RX 580 8GB"
+                        >
+
+                    </div>
+
+                    <div class="product-info">
+
+                        <h3 class="product-name">
+                            RX 580 8GB
+                        </h3>
+
+                        <p class="product-detail">
+                            GPU
+                        </p>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+
+        <p>
+            © 2026 • NANDO METRALHA
+        </p>
+
+    </footer>
 
 </body>
 </html>
