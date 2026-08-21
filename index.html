@@ -34,7 +34,7 @@ body {
 }
 
 /* =========================
-   VÍDEO
+   VÍDEO DE FUNDO
 ========================= */
 
 .background-video {
@@ -53,28 +53,17 @@ body {
     object-fit: cover;
 }
 
+/* ESCURECE O VÍDEO */
 .video-overlay {
     position: fixed;
     inset: 0;
     z-index: -2;
+
     background:
         linear-gradient(
             to bottom,
             rgba(0,0,0,0.35),
-            rgba(0,0,0,0.82)
-        );
-}
-
-.ambient {
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background:
-        radial-gradient(
-            circle at 50% 25%,
-            rgba(255,255,255,0.04),
-            transparent 38%
+            rgba(0,0,0,0.84)
         );
 }
 
@@ -133,6 +122,7 @@ body {
 
     padding: 0.08em 0 0.12em;
 
+    /* BANDEIRA DE GALES */
     background-image: url("./img/gales.png");
     background-size: cover;
     background-position: center;
@@ -325,7 +315,8 @@ body {
 
     background: rgba(13,13,13,0.78);
 
-    border-color: rgba(255,255,255,0.18);
+    border-color:
+        rgba(255,255,255,0.18);
 }
 
 .setup-type {
@@ -521,7 +512,10 @@ footer p {
 
 <body>
 
-<!-- VÍDEO -->
+<!-- =========================
+     VÍDEO CLOUDINARY
+========================= -->
+
 <div class="background-video">
 
     <video
@@ -529,14 +523,16 @@ footer p {
         muted
         loop
         playsinline
-        preload="metadata"
+        preload="auto"
     >
+
         <source
-            src="./highlight.mp4"
+            src="https://res.cloudinary.com/memxm5e8/video/upload/highlight.mp4"
             type="video/mp4"
         >
 
         Seu navegador não suporta vídeo HTML5.
+
     </video>
 
 </div>
@@ -548,6 +544,7 @@ footer p {
 <main>
 
     <!-- PERFIL -->
+
     <section class="hero">
 
         <div class="hero-content">
@@ -610,6 +607,7 @@ footer p {
 
 
     <!-- SETUP -->
+
     <section class="setup-section">
 
         <div class="section-title">
@@ -628,6 +626,7 @@ footer p {
         <div class="setup-grid">
 
             <!-- MOUSE -->
+
             <article class="setup-card">
 
                 <span class="setup-type">
@@ -659,6 +658,7 @@ footer p {
 
 
             <!-- TECLADO -->
+
             <article class="setup-card">
 
                 <span class="setup-type">
@@ -690,6 +690,7 @@ footer p {
 
 
             <!-- PROCESSADOR -->
+
             <article class="setup-card">
 
                 <span class="setup-type">
@@ -721,6 +722,7 @@ footer p {
 
 
             <!-- RAM -->
+
             <article class="setup-card">
 
                 <span class="setup-type">
@@ -752,6 +754,7 @@ footer p {
 
 
             <!-- GPU -->
+
             <article class="setup-card">
 
                 <span class="setup-type">
